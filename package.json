@@ -1,0 +1,17 @@
+{
+  "name": "smarty-blog",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "@fullhuman/postcss-purgecss": "^6.0.0",
+    "@popperjs/core": "^2.11.8",
+    "bootstrap": "^5.3.3",
+    "postcss": "^8.4.35",
+    "sass": "^1.71.1",
+    "vite": "^5.1.4"
+  }
+}

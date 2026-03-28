@@ -1,0 +1,7 @@
+vendor/
+node_modules/
+templates_c/
+cache/
+.DS_Store
+.vite/
+public/build/

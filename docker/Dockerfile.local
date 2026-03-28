@@ -1,0 +1,30 @@
+FROM php:8.3-fpm-alpine
+
+RUN apk add --no-cache nginx git unzip zip libpq-dev linux-headers nodejs npm $PHPIZE_DEPS \
+    && docker-php-ext-install pdo_mysql \
+    && pecl install xdebug \
+    && docker-php-ext-enable xdebug \
+    && npm install -g sass
+
+RUN echo "memory_limit = 512M" > /usr/local/etc/php/conf.d/memory.ini \
+    && echo "xdebug.mode=debug,develop" >> /usr/local/etc/php/conf.d/xdebug.ini \
+    && echo "xdebug.client_host=host.docker.internal" >> /usr/local/etc/php/conf.d/xdebug.ini \
+    && echo "xdebug.start_with_request=yes" >> /usr/local/etc/php/conf.d/xdebug.ini
+
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+
+WORKDIR /var/www/html
+COPY composer.json composer.lock ./
+RUN composer install --optimize-autoloader
+
+COPY package.json ./
+RUN npm install
+
+COPY . .
+
+RUN mkdir -p /run/nginx
+COPY docker/nginx.conf /etc/nginx/http.d/default.conf
+
+RUN mkdir -p templates_c cache && chown -R www-data:www-data templates_c cache
+
+CMD ["sh", "-c", "php-fpm -D && nginx -g 'daemon off;'"]

@@ -1,0 +1,66 @@
+@import 'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap';
+
+// Bootstrap Sass
+@import "bootstrap/scss/bootstrap";
+
+$primary-color: #4F46E5;
+$accent-color: #10B981;
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: $primary-color !important;
+}
+
+.card-img-top {
+    aspect-ratio: 16/9;
+    object-fit: cover;
+}
+
+.sort-links {
+    .active {
+        font-weight: bold;
+        color: $primary-color;
+    }
+}
+
+.article-body {
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+    
+    line-height: 1.6;
+}
+
+.btn-primary {
+    background-color: $primary-color;
+    border-color: $primary-color;
+    
+    &:hover {
+        background-color: darken($primary-color, 10%);
+        border-color: darken($primary-color, 10%);
+    }
+}
+
+.badge {
+    font-size: 0.8em;
+}
+
+.pagination {
+    .page-link {
+        color: $primary-color;
+        
+        &:hover {
+            color: darken($primary-color, 10%);
+        }
+    }
+    
+    .active .page-link {
+        background-color: $primary-color;
+        border-color: $primary-color;
+    }
+}

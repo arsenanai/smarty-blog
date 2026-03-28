@@ -1,0 +1,7 @@
+.git
+.gitignore
+README.md
+templates_c/
+vendor/
+.DS_Store
+cache/
