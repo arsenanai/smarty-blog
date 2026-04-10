@@ -57,6 +57,5 @@ readonly class View
 
         $this->smarty->assign('js_file', $jsFile);
         $this->smarty->assign('css_file', $cssFile);
-        $this->smarty->assign('categories', []);
     }
 }

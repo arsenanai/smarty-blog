@@ -4,17 +4,19 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Container\Container;
+use App\Core\View;
+use App\Repositories\ArticleRepositoryInterface;
 
-final class HomeController extends Controller
+final class HomeController
 {
+    public function __construct(
+        private readonly View $view,
+        private readonly ArticleRepositoryInterface $articleRepo
+    ) {}
+
     public function index(): void
     {
-        $articleRepo = Container::getArticleRepository();
-        $homeData = $articleRepo->getHomePageData();
-        
-        $this->view->render('home.tpl', [
-            'homeData' => $homeData,
-        ]);
+        $homeData = $this->articleRepo->getHomePageData();
+        $this->view->render('home.tpl', ['homeData' => $homeData]);
     }
 }
