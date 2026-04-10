@@ -6,3 +6,5 @@ cache/
 .vite/
 public/build/
 .env
+collect_source.py
+source_code.txt
