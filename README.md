@@ -1,6 +1,6 @@
 # Smarty Blog
 
-Blog built using PHP v8.3, Smarty, MySQL and Nginx + PHP-FPM.
+Blog built using PHP v8.4, Smarty, MySQL and Nginx + PHP-FPM.
 
 ## Installation & Startup
 

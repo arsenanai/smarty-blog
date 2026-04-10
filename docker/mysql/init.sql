@@ -41,9 +41,10 @@ CREATE TABLE article_category (
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     views INT DEFAULT 0,
     PRIMARY KEY (article_id, category_id, created_at),
-    KEY idx_cat_date (category_id, created_at DESC)
-) ENGINE=InnoDB 
-  ROW_FORMAT=COMPRESSED 
+    KEY idx_cat_date (category_id, created_at DESC),
+    KEY idx_cat_views (category_id, views DESC)
+) ENGINE=InnoDB
+  ROW_FORMAT=COMPRESSED
   KEY_BLOCK_SIZE=8
   PARTITION BY RANGE (YEAR(created_at)) (
     PARTITION p_past    VALUES LESS THAN (2024),

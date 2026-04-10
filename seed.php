@@ -1,15 +1,21 @@
 <?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/src/bootstrap.php';
+
+use App\Core\Database;
+
 $maxRetries = 30;
-$retryCount = 0;
-while ($retryCount < $maxRetries) {
+for ($retryCount = 1; $retryCount <= $maxRetries; $retryCount++) {
     try {
-        require_once __DIR__ . '/src/bootstrap.php';
-        if (isset($pdo)) break;
-        throw new Exception("PDO not initialized");
-    } catch (Exception $e) {
-        $retryCount++;
+        $pdo = (new Database())->getConnection();
+        break;
+    } catch (\RuntimeException $e) {
         echo "Waiting for database... ($retryCount/$maxRetries)\n";
         sleep(2);
+    }
+    if ($retryCount === $maxRetries) {
+        exit("Could not connect to the database after $maxRetries attempts.\n");
     }
 }
 

@@ -4,6 +4,13 @@ services:
     build: 
       context: .
       dockerfile: ./docker/Dockerfile
+    environment:
+      APP_ENV: production
+      DB_HOST: db
+      DB_NAME: smarty_blog
+      DB_USER: blog_user
+      DB_PASS: blog_pass
+      DB_CHARSET: utf8mb4
     ports:
       - "8080:80"
     deploy:
@@ -12,7 +19,8 @@ services:
           cpus: '1.0'
           memory: 512M
     depends_on:
-      - db
+      db:
+        condition: service_healthy
   db:
     image: mysql:8.4
     command: 
@@ -40,6 +48,11 @@ services:
       - db_data:/var/lib/mysql
     ports:
       - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
 volumes:
   db_data:

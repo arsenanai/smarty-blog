@@ -1,6 +1,13 @@
 {
+  "name": "arsenanai/smarty-blog",
+  "type": "project",
   "require": {
-    "php": ">=8.1",
-    "smarty/smarty": "^4.0"
+    "php": ">=8.4",
+    "smarty/smarty": "^5.8"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
   }
 }

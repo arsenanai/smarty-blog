@@ -34,7 +34,7 @@
             {/if}
 
             <div class="article-body">
-                {$article.body|nl2br}
+                {$article.body|nl2br nofilter}
             </div>
         </article>
     </div>

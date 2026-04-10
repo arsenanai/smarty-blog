@@ -18,7 +18,7 @@ export default defineConfig({
         purgecss({
           content: [
             './templates/**/*.tpl',
-            './src/handlers/**/*.php',
+            './src/Controllers/**/*.php',
             './public/index.php'
           ],
           safelist: {
